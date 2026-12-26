@@ -1,0 +1,23 @@
+{
+  "name": "forceguard-tiny",
+  "version": "2.0.0",
+  "description": "ForceGuard Tiny — 2-Region Low-Cost AWS PQC Upgrade Demo (~$14.22/mo active, ~$2.98/mo sleep)",
+  "private": true,
+  "scripts": {
+    "deploy": "node ./scripts/run.js deploy",
+    "verify": "node ./scripts/run.js verify",
+    "sleep": "node ./scripts/run.js sleep",
+    "wakeup": "node ./scripts/run.js wakeup",
+    "teardown": "node ./scripts/run.js teardown",
+    "teardown:dryrun": "node ./scripts/run.js teardown -DryRun"
+  },
+  "keywords": [
+    "aws",
+    "forceguard",
+    "pqc",
+    "terraform",
+    "eventbridge",
+    "serverless"
+  ],
+  "license": "Apache-2.0"
+}

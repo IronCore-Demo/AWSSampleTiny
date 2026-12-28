@@ -82,7 +82,7 @@ if [[ "$SKIP_SMOKE" == false ]]; then
   if [[ "$PUB_OK" -ge 1 ]]; then
     sleep 3
     COUNT=$(aws s3api list-objects-v2 --bucket "$BUCKET_NAME" --prefix "artifacts/events/" --region "$SECONDARY_REGION" --query "KeyCount" --output text 2>/dev/null || echo "0")
-    [[ "${COUNT:-0}" -gt 0 ]] && pass "End-to-End Smoke Test" "EventBridge -> SQS -> Lambda -> S3 ($COUNT artifact(s))" || warn "End-to-End Smoke Test" "Published; S3 write still propagating"
+    [[ "${COUNT:-0}" =~ ^[0-9]+$ && "${COUNT:-0}" -gt 0 ]] && pass "End-to-End Smoke Test" "EventBridge -> SQS -> Lambda -> S3 ($COUNT artifact(s))" || warn "End-to-End Smoke Test" "Published; S3 write still propagating"
   else
     fail "End-to-End Smoke Test" "POST /api/events failed"
   fi
